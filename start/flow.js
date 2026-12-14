@@ -743,6 +743,7 @@ function result(h) {
   h.appendChild(row);
   h.appendChild(window.GWAIWalk.openBlock({ tool: tr, agent: AG, text: aboutBlock(tr) + PROMPT[tr].split("[NAME]").join(name), label: tr === "claude" && cur !== "phone" ? "Copy prompt and open Claude in your browser (or use the desktop app you installed)" : null }));
 
+  var mailBox = el("div", { class: "note" }); capture(mailBox, tr); h.appendChild(mailBox); // moved up from the bottom of the page (Chris 2026-12-14: "add the optional email field to both setup forms")
   h.appendChild(el("p", { class: "help" }, "Stuck? Email hello@wardconsulting.ai and tell us what you see on screen. Please don't email us passwords or inbox screenshots."));
   h.appendChild(el("h2", null, "Your 6 AI agents"));
   h.appendChild(el("p", { class: "help" }, "Your Email & Inbox Agent and Workflow Agent are free. Starter adds 1 paid agent of your choice. Pro and Elite include all 4 paid agents."));
@@ -759,7 +760,6 @@ function result(h) {
   var pk = el("a", { href: "../packages/" }, "See the packages"); nx.appendChild(pk); nx.appendChild(document.createTextNode("."));
   h.appendChild(nx);
 
-  capture(h, tr);
 
   var nav = el("div", { class: "nav" });
   var rs = el("button", { class: "back", type: "button" }, "Start over");
@@ -778,7 +778,7 @@ function copy(txt, pre, btn) {
 }
 
 function capture(h, tr) {
-  h.appendChild(el("h2", null, "Want someone from our team to check in with you?"));
+  h.appendChild(el("h2", null, "Optional: want someone from our team to check in with you?"));
   h.appendChild(el("p", { class: "help" }, "Your steps are already on this page. Leave your email and a person from Ward Consulting AI will email you to see how it's going. It isn't an automatic email."));
   var f = el("form", { novalidate: "novalidate" });
   var l1 = el("label", { class: "fl", for: "fn" }, "First name (optional)"); var fn = el("input", { id: "fn", type: "text", maxlength: "40", autocomplete: "given-name" });
